@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Account | SK SecureTech Patrol</title>
+<meta name="description" content="Guard patrol, attendance, SOS and reporting system for security companies in Malaysia. Android guard app and web control room by SK SecureTech.">
+<meta name="theme-color" content="#0b1f2e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.svg" alt=""><span>SK SecureTech Patrol<small>by SK SecureTech</small></span></a>
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="links">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="#" data-login>Login</a>
+    </nav>
+    <a class="btn primary" href="index.html#contact" data-trial>Free trial</a>
+  </div>
+</header>
+
+<main class="band"><article class="doc">
+<h1>Delete your account</h1>
+<p class="muted">SK SecureTech Patrol · by <span data-company>SK SecureTech</span></p>
+<p>You can ask us to delete your SK SecureTech Patrol account and the personal data linked to it. Choose one of the ways below.</p>
+
+<h2>Option 1: from the app</h2>
+<ol>
+<li>Open the SK SecureTech Patrol app and sign in.</li>
+<li>Go to <b>Company App &amp; Support</b>.</li>
+<li>Choose <b>Delete account</b> and send the request.</li>
+<li>You will get a reference number. We will confirm when it is done.</li>
+</ol>
+
+<h2>Option 2: send us a request</h2>
+<p>If you cannot open the app, fill in this form. It prepares a message to send to us.</p>
+<form id="delForm" novalidate style="border:1px solid var(--line)">
+  <label>Full name <b>*</b><input id="d-name" required autocomplete="name"></label>
+  <div class="row2">
+    <label>Phone number used in the app <b>*</b><input id="d-phone" type="tel" required autocomplete="tel"></label>
+    <label>Guard / staff ID<input id="d-id"></label>
+  </div>
+  <label>Company you work for <b>*</b><input id="d-company" required autocomplete="organization"></label>
+  <label>Reason (optional)<textarea id="d-reason"></textarea></label>
+  <button class="btn primary" type="submit">Send deletion request</button>
+  <p class="formmsg" id="delMsg" aria-live="polite"></p>
+</form>
+
+<h2>What gets deleted</h2>
+<ul>
+<li>Your login, profile, phone number and photo.</li>
+<li>Your app settings and device link (push token).</li>
+<li>Location history that is not part of a required record.</li>
+</ul>
+
+<h2>What may be kept</h2>
+<p>Some records belong to your employer and may need to be kept for a period required by law or contract, such as attendance for payroll, incident reports and security audit logs. These are kept with limited access and, where possible, with your name removed. They are deleted when the required period ends.</p>
+
+<h2>How long it takes</h2>
+<p>We confirm your identity and complete the request within 30 days. If your employer must keep certain records, we will tell you.</p>
+
+<div class="box">Questions? Email <span data-email></span>.</div>
+</article></main>
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="index.html" style="color:#fff"><img src="favicon.svg" alt=""><span>SK SecureTech Patrol</span></a><p style="margin-top:10px">Guard patrol and security operations system by SK SecureTech, Malaysia.</p></div>
+    <div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="#" data-login>Login</a></div>
+    <div><h4>Company</h4><a href="index.html#contact">Contact</a><a href="index.html#contact" data-demo>Book a demo</a></div>
+    <div><h4>Legal</h4><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="delete-account.html">Delete account</a></div>
+  </div>
+  <div class="copy"><span>© <span data-year>2026</span> <span data-company>SK SecureTech</span>. All rights reserved.</span><span>sksecuretech.my</span></div>
+</footer>
+<script src="site.js?v=1"></script>
+</body>
+</html>

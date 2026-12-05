@@ -3,28 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SK Secure Tech | SK Guard Security Patrol System</title>
-<meta name="description" content="SK Guard: guard patrol, attendance, SOS and reporting system for security companies in Malaysia.">
-<meta name="theme-color" content="#0f2a4a">
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#0f2a4a,#14385f);color:#fff;padding:24px}
-.card{max-width:620px;text-align:center}
-.badge{display:inline-flex;width:72px;height:72px;border-radius:20px;background:#fff;color:#0f2a4a;align-items:center;justify-content:center;font-weight:800;font-size:26px;margin-bottom:20px}
-h1{font-size:clamp(28px,5vw,40px);margin:0 0 8px}h2{font-weight:500;font-size:18px;opacity:.85;margin:0 0 24px}
-p{line-height:1.6;opacity:.85}ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0}
-li{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:14px}
-footer{margin-top:32px;font-size:13px;opacity:.6}
-</style>
+<title>SK SecureTech Patrol</title>
+<meta name="description" content="Guard patrol, attendance, SOS and reporting system for security companies in Malaysia. Android guard app and web control room by SK SecureTech.">
+<meta name="theme-color" content="#0b1f2e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
 </head>
 <body>
-<main class="card">
-<div class="badge">SK</div>
-<h1>SK Guard</h1>
-<h2>Security patrol management system by SK Secure Tech</h2>
-<ul><li>Guard app</li><li>SOS</li><li>Attendance</li><li>Patrol routes</li><li>Reports</li></ul>
-<p>Our new website is coming soon.</p>
-<footer>&copy; 2026 SK Secure Tech &middot; sksecuretech.my</footer>
-</main>
-<script>if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));}</script>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.svg" alt=""><span>SK SecureTech Patrol<small>by SK SecureTech</small></span></a>
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+      <a href="#" data-login>Login</a>
+    </nav>
+    <a class="btn primary" href="#contact" data-trial>Free trial</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Know every guard, every round, every night.</h1>
+      <p class="lead">SK SecureTech Patrol gives security companies a guard phone app and a web control room. Patrol checkpoints, attendance, tasks, handover and SOS, all in one place, with reports your clients can trust.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contact" data-trial>Start free trial</a>
+        <a class="btn ghost" href="#contact" data-demo>Book a demo</a>
+      </div>
+      <div class="trust"><span>Android guard app</span><span>Web control room</span><span>Built for Malaysian security companies</span></div>
+    </div>
+    <div class="scene" aria-label="Illustration: patrol route map with a guard phone and an SOS alert">
+      <svg class="map" viewBox="0 0 560 490" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#143a52"/><stop offset="1" stop-color="#0c2536"/></linearGradient>
+          <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity=".45"/></filter>
+        </defs>
+        <rect x="10" y="20" width="500" height="430" rx="22" fill="url(#g)" filter="url(#sh)" stroke="#2a4a60"/>
+        <g stroke="#1d4560" stroke-width="14" stroke-linecap="round" fill="none">
+          <path d="M10 140H510M10 330H510M150 20V450M370 20V450"/>
+        </g>
+        <g fill="#163b52" stroke="#24506b">
+          <rect x="40" y="45" width="85" height="70" rx="8"/><rect x="175" y="45" width="170" height="70" rx="8"/><rect x="395" y="45" width="90" height="70" rx="8"/>
+          <rect x="40" y="165" width="85" height="140" rx="8"/><rect x="175" y="165" width="170" height="140" rx="8"/><rect x="395" y="165" width="90" height="140" rx="8"/>
+          <rect x="40" y="355" width="85" height="70" rx="8"/><rect x="175" y="355" width="170" height="70" rx="8"/><rect x="395" y="355" width="90" height="70" rx="8"/>
+        </g>
+        <path d="M80 140H150V330H370V140H440" fill="none" stroke="#12b5a0" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+        <path d="M80 140H150V330H260" fill="none" stroke="#12b5a0" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+        <g font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="14" text-anchor="middle">
+          <g><circle cx="80" cy="140" r="15" fill="#12b5a0"/><text x="80" y="145" fill="#05211c">1</text></g>
+          <g><circle cx="150" cy="235" r="15" fill="#12b5a0"/><text x="150" y="240" fill="#05211c">2</text></g>
+          <g><circle cx="370" cy="330" r="15" fill="#0b1f2e" stroke="#12b5a0" stroke-width="3"/><text x="370" y="335" fill="#12b5a0">3</text></g>
+          <g><circle cx="370" cy="200" r="15" fill="#0b1f2e" stroke="#12b5a0" stroke-width="3"/><text x="370" y="205" fill="#12b5a0">4</text></g>
+          <g><circle cx="440" cy="140" r="15" fill="#0b1f2e" stroke="#12b5a0" stroke-width="3"/><text x="440" y="145" fill="#12b5a0">5</text></g>
+        </g>
+        <circle cx="260" cy="330" r="22" fill="#12b5a0" opacity=".2"/><circle cx="260" cy="330" r="9" fill="#fff" stroke="#12b5a0" stroke-width="4"/>
+        <g font-family="Public Sans,Arial,sans-serif" font-size="13" fill="#cfe0e8">
+          <rect x="190" y="290" width="140" height="26" rx="13" fill="#0b1f2e" stroke="#2a4a60"/>
+          <text x="260" y="307" text-anchor="middle">Guard Ali · on patrol</text>
+        </g>
+      </svg>
+      <div class="alert pulse" role="note"><b>SOS · Block B car park</b>Guard Kumar pressed SOS. Location sent to control room.</div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="bar">Night shift · Site A<small>Clocked in 7:58 PM</small></div>
+          <div class="body">
+            <div class="chip"><b>Checkpoint 2 · Lobby</b><span class="ok">Done</span></div>
+            <div class="chip"><b>Checkpoint 3 · Car park</b><span>Next</span></div>
+            <div class="chip"><b>Task: lock side gate</b><span>10 PM</span></div>
+          </div>
+          <div class="sosbtn">SOS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap strip">
+    <div><b>Proof of every round</b><span class="muted">Guards scan checkpoints. You see who, where and when.</span></div>
+    <div><b>Help in seconds</b><span class="muted">One SOS press alerts your control room with the location.</span></div>
+    <div><b>No more paper books</b><span class="muted">Attendance, tasks, keys and handover go digital.</span></div>
+    <div><b>Reports clients want</b><span class="muted">Daily patrol and incident reports, ready to send.</span></div>
+  </div>
+</section>
+
+<section class="band alt" id="features">
+  <div class="wrap">
+    <div class="head"><h2>Everything a guard company runs on</h2><p class="lead">Turn on what you need. Every package includes the guard app and the web control room.</p></div>
+    <div class="grid" id="featureGrid"></div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap duo">
+    <div class="panel">
+      <h3>Guard phone app (Android)</h3>
+      <p class="muted" style="margin-top:8px">Simple screens made for guards on duty, day or night.</p>
+      <ul>
+        <li>Clock in and out at the site</li>
+        <li>Scan patrol checkpoints along the route</li>
+        <li>See tasks and report incidents with photos</li>
+        <li>Key and shift handover to the next guard</li>
+        <li>Big SOS button, always available</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Web control room</h3>
+      <p class="muted" style="margin-top:8px">For owners, operations managers and supervisors.</p>
+      <ul>
+        <li>Live SOS alerts and guards on duty</li>
+        <li>Plan patrol routes, shifts and tasks</li>
+        <li>Attendance records for payroll</li>
+        <li>Patrol and incident reports, by site and client</li>
+        <li>Manage companies, sites, users and phones</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head"><h2>Up and running in a day</h2></div>
+    <div class="steps">
+      <div><h3>Tell us about your sites</h3><p>Message us on WhatsApp or fill in the form. We set up your company account.</p></div>
+      <div><h3>Add guards and checkpoints</h3><p>Enter your guards, sites and patrol points in the web control room.</p></div>
+      <div><h3>Guards install the app</h3><p>Each guard signs in on their Android phone with an activation code.</p></div>
+      <div><h3>Watch it work</h3><p>Rounds, attendance and alerts appear live. Reports are ready every morning.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="pricing">
+  <div class="wrap">
+    <div class="head"><h2>Simple packages</h2><p class="lead">Pay monthly. Start with a free trial, then choose the package that fits your sites.</p></div>
+    <div class="plans" id="plans"></div>
+    <p class="note" id="priceNote"></p>
+  </div>
+</section>
+
+<section class="band dark" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Start a free trial or book a demo</h2>
+      <p class="lead" style="margin-top:14px">Tell us a little about your company. We will reply on WhatsApp, usually the same day.</p>
+      <div class="ways" id="ways"></div>
+    </div>
+    <form id="leadForm" novalidate>
+      <div class="row2">
+        <label>Your name <b>*</b><input id="f-name" name="name" required autocomplete="name"></label>
+        <label>Company <b>*</b><input id="f-company" name="company" required autocomplete="organization"></label>
+      </div>
+      <div class="row2">
+        <label>Phone / WhatsApp <b>*</b><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Number of guards<input id="f-guards" name="guards" type="number" min="1" inputmode="numeric"></label>
+      </div>
+      <label>I want
+        <select id="f-want" name="want">
+          <option>Free trial</option><option>Demo</option><option>Price quotation</option><option>Other question</option>
+        </select>
+      </label>
+      <label>Package interest
+        <select id="f-plan" name="plan"><option>Not sure yet</option><option>Basic</option><option>Standard</option><option>Full</option></select>
+      </label>
+      <label>Message<textarea id="f-msg" name="msg"></textarea></label>
+      <button class="btn primary" type="submit">Send on WhatsApp</button>
+      <p class="formmsg" id="formMsg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="index.html" style="color:#fff"><img src="favicon.svg" alt=""><span>SK SecureTech Patrol</span></a><p style="margin-top:10px">Guard patrol and security operations system by SK SecureTech, Malaysia.</p></div>
+    <div><h4>Product</h4><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="#" data-login>Login</a></div>
+    <div><h4>Company</h4><a href="index.html#contact">Contact</a><a href="index.html#contact" data-demo>Book a demo</a></div>
+    <div><h4>Legal</h4><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a><a href="delete-account.html">Delete account</a></div>
+  </div>
+  <div class="copy"><span>© <span data-year>2026</span> <span data-company>SK SecureTech</span>. All rights reserved.</span><span>sksecuretech.my</span></div>
+</footer>
+<script src="site.js?v=1"></script>
 </body>
 </html>
