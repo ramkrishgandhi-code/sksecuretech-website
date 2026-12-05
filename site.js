@@ -8,7 +8,7 @@ const SITE = {
   whatsappText: "+60 16-210 0305",
   phone: "",                          // shown as text, e.g. "+60 12-345 6789"
   email: "info@sksecuretech.my",
-  loginUrl: "https://sk-patrol-staging.web.app", // later: https://app.sksecuretech.my
+  loginUrl: "https://app.sksecuretech.my",
   prices: { Basic: "", Standard: "", Full: "" }, // e.g. "RM 199" (per month)
   priceUnit: "per month"
 };
