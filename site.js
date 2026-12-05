@@ -3,7 +3,7 @@
 const SITE = {
   company: "SK Secure Tech",          // registered business name (SSM)
   regNo: "202603244189 (AS0521765-K)", // SSM registration number
-  address: "No 44 A, Lorong Tengku Badri Shah 27C, Taman Klang Ria, 41200 Klang, Selangor, Malaysia",
+  address: "Klang, Selangor, Malaysia", // house address kept off the site on purpose
   whatsapp: "",                       // digits only with country code, e.g. "60123456789"
   phone: "",                          // shown as text, e.g. "+60 12-345 6789"
   email: "info@sksecuretech.my",
