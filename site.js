@@ -4,7 +4,8 @@ const SITE = {
   company: "SK Secure Tech",          // registered business name (SSM)
   regNo: "202603244189 (AS0521765-K)", // SSM registration number
   address: "Klang, Selangor, Malaysia", // house address kept off the site on purpose
-  whatsapp: "",                       // digits only with country code, e.g. "60123456789"
+  whatsapp: "60162100305",            // digits only with country code
+  whatsappText: "+60 16-210 0305",
   phone: "",                          // shown as text, e.g. "+60 12-345 6789"
   email: "info@sksecuretech.my",
   loginUrl: "https://sk-patrol-staging.web.app", // later: https://app.sksecuretech.my
@@ -72,7 +73,7 @@ if (pl) {
 const ways = $("#ways");
 if (ways) {
   const w = [];
-  if (SITE.whatsapp) w.push(`<a class="way" href="https://wa.me/${esc(SITE.whatsapp)}">${svg("phone")}<div><b>WhatsApp</b><span>+${esc(SITE.whatsapp)}</span></div></a>`);
+  if (SITE.whatsapp) w.push(`<a class="way" href="https://wa.me/${esc(SITE.whatsapp)}">${svg("phone")}<div><b>WhatsApp</b><span>${esc(SITE.whatsappText || "+" + SITE.whatsapp)}</span></div></a>`);
   if (SITE.phone) w.push(`<div class="way">${svg("phone")}<div><b>Phone</b><span>${esc(SITE.phone)}</span></div></div>`);
   if (SITE.email) w.push(`<a class="way" href="mailto:${esc(SITE.email)}">${svg("mail")}<div><b>Email</b><span>${esc(SITE.email)}</span></div></a>`);
   ways.innerHTML = w.join("") || '<div class="way">' + svg("phone") + '<div><b>WhatsApp and phone</b><span>Contact numbers coming soon. Please use the form.</span></div></div>';
