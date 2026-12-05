@@ -105,7 +105,7 @@ if (form) form.addEventListener("submit", e => {
   const msg = $("#formMsg");
   const miss = ["name", "company", "phone"].filter(k => !v(k));
   if (miss.length) { msg.style.color = "var(--sos)"; msg.textContent = "Please fill in your name, company and phone."; $("#f-" + miss[0]).focus(); return; }
-  const text = `Hello SK SecureTech, I want: ${v("want")}\nName: ${v("name")}\nCompany: ${v("company")}\nPhone: ${v("phone")}\nGuards: ${v("guards") || "-"}\nPackage: ${v("plan")}\n${v("msg")}`;
+  const text = `Hello SK Secure Tech, I want: ${v("want")}\nName: ${v("name")}\nCompany: ${v("company")}\nPhone: ${v("phone")}\nGuards: ${v("guards") || "-"}\nPackage: ${v("plan")}\n${v("msg")}`;
   msg.style.color = "";
   if (SITE.whatsapp) {
     location.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -125,7 +125,7 @@ if (f) f.addEventListener("submit", e => {
   const miss = ["name", "phone", "company"].filter(k => !v(k));
   if (miss.length) { m.style.color = "var(--sos)"; m.textContent = "Please fill in your name, phone and company."; document.getElementById("d-" + miss[0]).focus(); return; }
   m.style.color = "";
-  const text = `ACCOUNT DELETION REQUEST (SK SecureTech Patrol)\nName: ${v("name")}\nPhone: ${v("phone")}\nGuard/staff ID: ${v("id") || "-"}\nCompany: ${v("company")}\nReason: ${v("reason") || "-"}`;
+  const text = `ACCOUNT DELETION REQUEST (SK Patrolink)\nName: ${v("name")}\nPhone: ${v("phone")}\nGuard/staff ID: ${v("id") || "-"}\nCompany: ${v("company")}\nReason: ${v("reason") || "-"}`;
   if (S.whatsapp) { location.href = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`; m.textContent = "Opening WhatsApp…"; }
   else if (S.email) { location.href = `mailto:${S.email}?subject=${encodeURIComponent("Account deletion request")}&body=${encodeURIComponent(text)}`; m.textContent = `Opening your email app. If nothing opens, email ${S.email}.`; }
   else m.textContent = "Our contact details will be added here soon. Please use Option 1 in the app.";
