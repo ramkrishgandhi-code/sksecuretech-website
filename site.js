@@ -5,7 +5,7 @@ const SITE = {
   regNo: "",                          // SSM registration number
   whatsapp: "",                       // digits only with country code, e.g. "60123456789"
   phone: "",                          // shown as text, e.g. "+60 12-345 6789"
-  email: "",                          // e.g. "hello@sksecuretech.my"
+  email: "info@sksecuretech.my",
   loginUrl: "https://sk-patrol-staging.web.app", // later: https://app.sksecuretech.my
   prices: { Basic: "", Standard: "", Full: "" }, // e.g. "RM 199" (per month)
   priceUnit: "per month"
