@@ -1,8 +1,9 @@
 {
 /* ===== Edit these when Ram sends the details ===== */
 const SITE = {
-  company: "SK SecureTech",          // registered company name, e.g. "SK SecureTech (M) Sdn Bhd"
-  regNo: "",                          // SSM registration number
+  company: "SK Secure Tech",          // registered business name (SSM)
+  regNo: "202603244189 (AS0521765-K)", // SSM registration number
+  address: "No 44 A, Lorong Tengku Badri Shah 27C, Taman Klang Ria, 41200 Klang, Selangor, Malaysia",
   whatsapp: "",                       // digits only with country code, e.g. "60123456789"
   phone: "",                          // shown as text, e.g. "+60 12-345 6789"
   email: "info@sksecuretech.my",
@@ -79,7 +80,8 @@ if (ways) {
 
 // shared text
 $$("[data-year]").forEach(e => e.textContent = new Date().getFullYear());
-$$("[data-company]").forEach(e => e.textContent = SITE.company + (SITE.regNo && e.hasAttribute("data-reg") ? ` (${SITE.regNo})` : ""));
+$$("[data-company]").forEach(e => e.textContent = SITE.company + (SITE.regNo && e.hasAttribute("data-reg") ? ` · Reg. No. ${SITE.regNo}` : ""));
+$$("[data-address]").forEach(e => e.textContent = SITE.address || "");
 $$("[data-email]").forEach(e => e.textContent = SITE.email || "our email (coming soon)");
 $$("[data-login]").forEach(a => { a.href = SITE.loginUrl; });
 
