@@ -125,7 +125,7 @@ if (f) f.addEventListener("submit", e => {
   const miss = ["name", "phone", "company"].filter(k => !v(k));
   if (miss.length) { m.style.color = "var(--sos)"; m.textContent = "Please fill in your name, phone and company."; document.getElementById("d-" + miss[0]).focus(); return; }
   m.style.color = "";
-  const text = `ACCOUNT DELETION REQUEST (SK Patrolink)\nName: ${v("name")}\nPhone: ${v("phone")}\nGuard/staff ID: ${v("id") || "-"}\nCompany: ${v("company")}\nReason: ${v("reason") || "-"}`;
+  const text = `ACCOUNT DELETION REQUEST (PatrolTrail)\nName: ${v("name")}\nPhone: ${v("phone")}\nGuard/staff ID: ${v("id") || "-"}\nCompany: ${v("company")}\nReason: ${v("reason") || "-"}`;
   if (S.whatsapp) { location.href = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(text)}`; m.textContent = "Opening WhatsApp…"; }
   else if (S.email) { location.href = `mailto:${S.email}?subject=${encodeURIComponent("Account deletion request")}&body=${encodeURIComponent(text)}`; m.textContent = `Opening your email app. If nothing opens, email ${S.email}.`; }
   else m.textContent = "Our contact details will be added here soon. Please use Option 1 in the app.";
