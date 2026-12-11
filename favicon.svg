@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 3 7 12v18c0 15.5 10.6 26.8 25 31 14.4-4.2 25-15.5 25-31V12Z" fill="#0b2233"/><path d="M32 8.5 12 15.8V30c0 12.6 8.3 21.9 20 25.6 11.7-3.7 20-13 20-25.6V15.8Z" fill="#12b5a0"/><text x="32" y="40" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="20" fill="#0b2233">SK</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PatrolTrail">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#19c2b4"/>
+      <stop offset="1" stop-color="#08766f"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 3 L56 11 V30 C56 45 46 55 32 61 C18 55 8 45 8 30 V11 Z" fill="url(#g)"/>
+  <path d="M32 7.5 L52 14.2 V30 C52 42.6 43.8 51.2 32 56.6 C20.2 51.2 12 42.6 12 30 V14.2 Z" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M19 44 C24 40 22 33 28 31 C34 29 36 35 41 31 C44 28.5 43 24 46 21" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5.5"/>
+  <circle cx="19" cy="44" r="3.4" fill="#ffffff"/>
+  <circle cx="46" cy="21" r="5" fill="#ffffff"/>
+  <path d="M43.6 21 l1.7 1.8 l3.2 -3.6" fill="none" stroke="#08766f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
