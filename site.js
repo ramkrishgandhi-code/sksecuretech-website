@@ -9,8 +9,8 @@ const SITE = {
   phone: "",                          // shown as text, e.g. "+60 12-345 6789"
   email: "info@sksecuretech.my",
   loginUrl: "https://app.sksecuretech.my",
-  prices: { Basic: "", Standard: "", Full: "" }, // e.g. "RM 199" (per month)
-  priceUnit: "per month"
+  prices: { Basic: "RM49", Standard: "RM89", Full: "RM149" }, // per property, per month
+  priceUnit: "per property / month"
 };
 /* ================================================ */
 window.SK_SITE = SITE;
@@ -51,12 +51,15 @@ const features = [
 ];
 const grid = $("#featureGrid");
 if (grid) grid.innerHTML = features.map(([k, t, d, p, red]) =>
-  `<div class="card"><div class="ico${red ? " red" : ""}">${svg(k)}</div><h3>${t}</h3><p>${d}</p><span class="tag">${p === "Basic" ? "All packages" : p === "Standard" ? "Standard and Full" : "Full"}</span></div>`).join("");
+  `<div class="card"><div class="ico${red ? " red" : ""}">${svg(k)}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
 
+const base = ["Guard attendance with selfie", "SOS alert", "Daily patrol report", "Web dashboard login for the property and the security company"];
+const std = ["Tasks for guards", "Key handover", "Incident report", "Missed patrol alert"];
+const full = ["All your sites in one web control room", "Report link to share with your client"];
 const plans = [
-  ["Basic", "For small companies starting digital.", ["Control Room & SOS", "Guards & Shifts", "Attendance", "Tasks", "Keys & Handover", "Reports"], []],
-  ["Standard", "For companies that must prove every patrol round.", ["Everything in Basic"], ["Patrol Routes", "Patrol Reports", "Live Patrol"], true],
-  ["Full", "For larger teams and demanding clients.", ["Everything in Standard"], ["Walkie & Messages", "Devices", "Client report email"]]
+  ["Basic", "For a single site starting with digital patrols.", ["NFC patrol, up to 15 checkpoints", ...base, "1 device login (your own Android phone)"], []],
+  ["Standard", "For sites that also need tasks, keys and incident reports.", ["NFC patrol, up to 40 checkpoints", ...base, "Up to 3 device logins (your own Android phones)"], std, true],
+  ["Full", "For companies with many sites and demanding clients.", ["NFC patrol, up to 100 checkpoints", ...base, "Up to 5 device logins (your own Android phones)", ...std], full]
 ];
 const pl = $("#plans");
 if (pl) {
@@ -67,7 +70,7 @@ if (pl) {
       <ul>${inc.map(x => `<li>${x}</li>`).join("")}${plus.map(x => `<li class="plus">${x}</li>`).join("")}</ul>
       <a class="btn ${best ? "primary" : "line"}" href="#contact" data-plan="${n}">Start free trial</a></div>`;
   }).join("");
-  $("#priceNote").textContent = "All packages include the Android guard app, the web control room and SOS. Big companies can pay by invoice or bank transfer.";
+  $("#priceNote").textContent = "Extra device login: RM10 per month. More checkpoints: ask us for a price. If you want our team to set up at your site, that is charged separately. Big companies can pay by invoice or bank transfer.";
 }
 
 const ways = $("#ways");
