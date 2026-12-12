@@ -35,43 +35,43 @@ const ic = {
 };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 
-const features = [
-  ["sos", "Control Room & SOS", "Guards press SOS and the control room sees the alert and location at once. SOS keeps working in every package.", "Basic", true],
-  ["guard", "Guards & Shifts", "Guard profiles, licence expiry, sites and shift plans in one list.", "Basic"],
-  ["clock", "Attendance", "Clock in and out at the site. Late, absent and overtime are clear for payroll.", "Basic"],
-  ["task", "Tasks", "Give guards tasks with times. See what is done, late or needs approval.", "Basic"],
-  ["key", "Keys & Handover", "Track keys and equipment. Guards hand over the shift with notes to the next guard.", "Basic"],
-  ["report", "Reports", "Daily attendance, task and incident reports by site.", "Basic"],
-  ["route", "Patrol Routes", "Set checkpoints and rounds. Guards scan each point so every round is proven.", "Standard"],
-  ["chart", "Patrol Reports", "Completed, missed and late checkpoints, ready for your clients.", "Standard"],
-  ["map", "Live Patrol", "See guards on the map while they patrol.", "Standard"],
-  ["radio", "Walkie & Messages", "Push-to-talk and messages between control room and guards.", "Full"],
-  ["phone", "Devices", "Manage guard phones, SIM cards and app updates.", "Full"],
-  ["mail", "Client report email", "Send patrol reports to each client by email automatically.", "Full"]
+// What each package includes. [feature, Basic, Standard, Full]: true = included, text = the limit.
+const compare = [
+  ["Price", ...["Basic", "Standard", "Full"].map(n => SITE.prices[n] ? `${SITE.prices[n]} / month` : "Ask us")],
+  ["NFC / QR checkpoints", "up to 15", "up to 40", "up to 100"],
+  ["Device logins (your own Android phones)", "1", "up to 3", "up to 5"],
+  ["Attendance with selfie", true, true, true],
+  ["SOS and guard safety check", true, true, true],
+  ["5 languages, works without internet", true, true, true],
+  ["Patrol reports, PDF and Excel", true, true, true],
+  ["Web login for the property and the security company", true, true, true],
+  ["Missed round alert", false, true, true],
+  ["Tasks, incidents and maintenance", false, true, true],
+  ["Keys and shift handover", false, true, true],
+  ["Supervisor tools and live map", false, true, true],
+  ["All your sites in one control room", false, false, true],
+  ["Walkie-talkie", false, false, true],
+  ["Email reports and client login", false, false, true]
 ];
-const grid = $("#featureGrid");
-if (grid) grid.innerHTML = features.map(([k, t, d, p, red]) =>
-  `<div class="card"><div class="ico${red ? " red" : ""}">${svg(k)}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
+const cmp = $("#compare");
+if (cmp) cmp.innerHTML = `<thead><tr><th scope="col">What you get</th><th scope="col">Basic</th><th scope="col">Standard</th><th scope="col">Full</th></tr></thead><tbody>${compare.map(([n, ...v]) =>
+  `<tr><th scope="row">${esc(n)}</th>${v.map(x => `<td>${x === true ? '<span class="yes" role="img" aria-label="Included">✓</span>' : x === false ? '<span class="no" role="img" aria-label="Not included">–</span>' : esc(x)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+const note = $("#priceNote");
+if (note) note.textContent = "Prices are per property. Extra device login: RM10 per month. More checkpoints: ask us for a price. If you want our team to set up at your site, that is charged separately. Big companies can pay by invoice or bank transfer.";
 
-const base = ["Guard attendance with selfie", "SOS alert", "Daily patrol report", "Web dashboard login for the property and the security company"];
-const std = ["Tasks for guards", "Key handover", "Incident report", "Missed patrol alert"];
-const full = ["All your sites in one web control room", "Report link to share with your client"];
 const plans = [
-  ["Basic", "For a single site starting with digital patrols.", ["NFC patrol, up to 15 checkpoints", ...base, "1 device login (your own Android phone)"], []],
-  ["Standard", "For sites that also need tasks, keys and incident reports.", ["NFC patrol, up to 40 checkpoints", ...base, "Up to 3 device logins (your own Android phones)"], std, true],
-  ["Full", "For companies with many sites and demanding clients.", ["NFC patrol, up to 100 checkpoints", ...base, "Up to 5 device logins (your own Android phones)", ...std], full]
+  ["Basic", "One site that wants proof of patrol and attendance.", ["Up to 15 checkpoints, 1 device login", "Attendance with selfie", "Patrol rounds with voice reminders", "SOS and safety check", "Daily patrol report"]],
+  ["Standard", "A busy site with daily jobs, keys and incidents.", ["Everything in Basic", "Up to 40 checkpoints, 3 device logins", "Tasks, incidents and maintenance", "Keys and shift handover", "Missed round alert and supervisor mode", "Live map"], true],
+  ["Full", "A company with many sites and clients who ask for reports.", ["Everything in Standard", "Up to 100 checkpoints, 5 device logins", "All sites in one control room", "Walkie-talkie", "Reports by email and client login"]]
 ];
 const pl = $("#plans");
-if (pl) {
-  pl.innerHTML = plans.map(([n, d, inc, plus, best]) => {
-    const pr = SITE.prices[n];
-    return `<div class="plan${best ? " best" : ""}">${best ? '<span class="badge">Most popular</span>' : ""}<h3>${n}</h3><p class="muted" style="margin-top:6px">${d}</p>
-      <div class="price">${pr ? `${esc(pr)} <small>${esc(SITE.priceUnit)}</small>` : '<small style="font-size:17px;color:inherit;font-weight:700">Ask for price</small>'}</div>
-      <ul>${inc.map(x => `<li>${x}</li>`).join("")}${plus.map(x => `<li class="plus">${x}</li>`).join("")}</ul>
-      <a class="btn ${best ? "primary" : "line"}" href="#contact" data-plan="${n}">Start free trial</a></div>`;
-  }).join("");
-  $("#priceNote").textContent = "Extra device login: RM10 per month. More checkpoints: ask us for a price. If you want our team to set up at your site, that is charged separately. Big companies can pay by invoice or bank transfer.";
-}
+if (pl) pl.innerHTML = plans.map(([n, d, inc, best]) => {
+  const pr = SITE.prices[n];
+  return `<div class="plan${best ? " best" : ""}"><h3>${n}</h3><p class="muted" style="margin-top:6px">${d}</p>
+    <div class="price">${pr ? `${esc(pr)} <small>${esc(SITE.priceUnit)}</small>` : "<small>Ask for price</small>"}</div>
+    <ul>${inc.map(x => `<li>${x}</li>`).join("")}</ul>
+    <a class="btn ${best ? "primary" : "line"}" href="#contact" data-plan="${n}">Start free trial</a></div>`;
+}).join("");
 
 const ways = $("#ways");
 if (ways) {
