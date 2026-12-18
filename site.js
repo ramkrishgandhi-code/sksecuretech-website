@@ -38,14 +38,13 @@ const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 // Ram 2026-12-18: one plan with every feature.
 const plan1 = $("#plan1");
 if (plan1) plan1.innerHTML = `<div class="plan best one"><h3>PatrolTrail</h3><p class="muted" style="margin-top:6px">Everything, for every site. Small or big.</p>
-  <div class="price">${esc(SITE.price)} <small>${esc(SITE.priceUnit)} · 1 phone included</small></div>
+  <div class="price">${esc(SITE.price)} <small>${esc(SITE.priceUnit)} · use on 1 phone</small></div>
   <ul>${["Attendance with selfie", "NFC / QR patrol and live map", "SOS, safety check and incidents", "Tasks, keys and shift handover", "Walkie-talkie and messages", "PDF, Excel and email reports", "Web login for the office and your client", "5 languages, works without internet"].map(x => `<li>${x}</li>`).join("")}</ul>
   <a class="btn primary" href="#contact" data-trial>Start your free month</a></div>
   <div class="extras"><div><b>First month free</b><span>Try it at your site before you pay.</span></div>
   <div><b>Pay 12 months, get 1 month free</b><span>13 months for the price of 12.</span></div>
-  <div><b>Extra phone ${esc(SITE.extraPhone)} / month</b><span>For a big site that needs more than one phone.</span></div>
-  <div><b>No limit on checkpoints</b><span>Use as many patrol points as your site needs.</span></div>
-  <div><b>Phones and NFC tags</b><span>We can supply them. One-time payment, ask us for a quotation.</span></div></div>`;
+  <div><b>Use on more phones: ${esc(SITE.extraPhone)} / month each</b><span>For a big site that uses more than one phone.</span></div>
+  <div><b>No limit on checkpoints</b><span>Use as many patrol points as your site needs.</span></div></div>`;
 
 const ways = $("#ways");
 if (ways) {
