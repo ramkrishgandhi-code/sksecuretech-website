@@ -177,6 +177,11 @@ details p{padding:0 0 18px;color:var(--muted)}
 .steps p{color:var(--muted);margin-top:6px;font-size:15px}
 
 /* pricing */
+.plan1{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:stretch;margin-bottom:22px}
+.plan.one ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.extras{display:grid;gap:12px;align-content:start}
+.extras div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.extras b{display:block;font:700 17px "Archivo",sans-serif}.extras span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
 .plan.best{border:2px solid var(--teal);box-shadow:0 18px 40px light-dark(rgba(18,181,160,.15),rgba(0,0,0,.3))}
@@ -261,8 +266,11 @@ footer a:hover{color:#fff}
   .fg h2,.fp h2{font-size:19pt}.fg dl{margin-top:14px;gap:12px}.fg dt{font-size:12pt}.fg dd{font-size:11pt}.glangs{display:grid;overflow:visible;gap:12px;padding:26px 0 0}.glangs b{font-size:10pt}.pk{font-size:7.5pt;padding:3px 6px}
   .fp{break-before:page;padding-top:0}.cmp{overflow:visible}.cmp th,.cmp td{padding:4.5px 10px;font-size:9.5pt}.yes{font-size:10pt;line-height:1}.cmp{margin-bottom:10px}.note{font-size:9pt;margin-top:8px}.pcontact{margin-top:12px}
   .why div{break-inside:avoid}
+  .bro .fp h2{margin-bottom:14px}.bro .plan1{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}.bro .plan .btn{display:none}.bro .plan{padding:20px}.bro .extras div{padding:12px 14px}
   .bro .cover h1{font-size:25pt}.bro .cover .wrap{grid-template-columns:minmax(0,1fr) 230px}
   .bro .diff{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin:26px 0}.bro .diff dt{font-size:13pt}.bro .diff dd{font-size:10.5pt;margin-top:4px}
   .bro .cmp th,.bro .cmp td{padding:8px 10px;font-size:10.5pt}
   .bcall{background:var(--night);color:#fff;border-radius:12px;padding:24px 28px;margin-top:26px}.bcall p{margin-top:10px;font-size:13pt}
 }
+
+@media screen and (max-width:860px){.plan1:not(.x){grid-template-columns:minmax(0,1fr)}.plan.one ul{grid-template-columns:minmax(0,1fr)}}

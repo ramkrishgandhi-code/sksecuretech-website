@@ -9,7 +9,7 @@ const SITE = {
   phone: "",                          // shown as text, e.g. "+60 12-345 6789"
   email: "info@sksecuretech.my",
   loginUrl: "https://app.sksecuretech.my",
-  prices: { Basic: "RM49", Standard: "RM89", Full: "RM149" }, // per property, per month
+  price: "RM89", extraPhone: "RM20", // Ram 2026-12-18: one plan, per property per month
   priceUnit: "per property / month"
 };
 /* ================================================ */
@@ -35,43 +35,16 @@ const ic = {
 };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
 
-// What each package includes. [feature, Basic, Standard, Full]: true = included, text = the limit.
-const compare = [
-  ["Price", ...["Basic", "Standard", "Full"].map(n => SITE.prices[n] ? `${SITE.prices[n]} / month` : "Ask us")],
-  ["NFC / QR checkpoints", "up to 15", "up to 40", "up to 100"],
-  ["Device logins (your own Android phones)", "1", "up to 3", "up to 5"],
-  ["Attendance with selfie", true, true, true],
-  ["SOS and guard safety check", true, true, true],
-  ["5 languages, works without internet", true, true, true],
-  ["Patrol reports, PDF and Excel", true, true, true],
-  ["Web login for the property and the security company", true, true, true],
-  ["Missed round alert", false, true, true],
-  ["Tasks, incidents and maintenance", false, true, true],
-  ["Keys and shift handover", false, true, true],
-  ["Supervisor tools and live map", false, true, true],
-  ["All your sites in one control room", false, false, true],
-  ["Walkie-talkie", false, false, true],
-  ["Email reports and client login", false, false, true]
-];
-const cmp = $("#compare");
-if (cmp) cmp.innerHTML = `<thead><tr><th scope="col">What you get</th><th scope="col">Basic</th><th scope="col">Standard</th><th scope="col">Full</th></tr></thead><tbody>${compare.map(([n, ...v]) =>
-  `<tr><th scope="row">${esc(n)}</th>${v.map(x => `<td>${x === true ? '<span class="yes" role="img" aria-label="Included">✓</span>' : x === false ? '<span class="no" role="img" aria-label="Not included">–</span>' : esc(x)}</td>`).join("")}</tr>`).join("")}</tbody>`;
-const note = $("#priceNote");
-if (note) note.textContent = "Prices are per property. Extra device login: RM10 per month. More checkpoints: ask us for a price. If you want our team to set up at your site, that is charged separately. Big companies can pay by invoice or bank transfer.";
-
-const plans = [
-  ["Basic", "One site that wants proof of patrol and attendance.", ["Up to 15 checkpoints, 1 device login", "Attendance with selfie", "Patrol rounds with voice reminders", "SOS and safety check", "Daily patrol report"]],
-  ["Standard", "A busy site with daily jobs, keys and incidents.", ["Everything in Basic", "Up to 40 checkpoints, 3 device logins", "Tasks, incidents and maintenance", "Keys and shift handover", "Missed round alert and supervisor mode", "Live map"], true],
-  ["Full", "A company with many sites and clients who ask for reports.", ["Everything in Standard", "Up to 100 checkpoints, 5 device logins", "All sites in one control room", "Walkie-talkie", "Reports by email and client login"]]
-];
-const pl = $("#plans");
-if (pl) pl.innerHTML = plans.map(([n, d, inc, best]) => {
-  const pr = SITE.prices[n];
-  return `<div class="plan${best ? " best" : ""}"><h3>${n}</h3><p class="muted" style="margin-top:6px">${d}</p>
-    <div class="price">${pr ? `${esc(pr)} <small>${esc(SITE.priceUnit)}</small>` : "<small>Ask for price</small>"}</div>
-    <ul>${inc.map(x => `<li>${x}</li>`).join("")}</ul>
-    <a class="btn ${best ? "primary" : "line"}" href="#contact" data-plan="${n}">Start free trial</a></div>`;
-}).join("");
+// Ram 2026-12-18: one plan with every feature.
+const plan1 = $("#plan1");
+if (plan1) plan1.innerHTML = `<div class="plan best one"><h3>PatrolTrail</h3><p class="muted" style="margin-top:6px">Everything, for every site. Small or big.</p>
+  <div class="price">${esc(SITE.price)} <small>${esc(SITE.priceUnit)} · 1 phone included</small></div>
+  <ul>${["Attendance with selfie", "NFC / QR patrol and live map", "SOS, safety check and incidents", "Tasks, keys and shift handover", "Walkie-talkie and messages", "PDF, Excel and email reports", "Web login for the office and your client", "5 languages, works without internet"].map(x => `<li>${x}</li>`).join("")}</ul>
+  <a class="btn primary" href="#contact" data-trial>Start your free month</a></div>
+  <div class="extras"><div><b>First month free</b><span>Try it at your site before you pay.</span></div>
+  <div><b>Pay 12 months, get 1 month free</b><span>13 months for the price of 12.</span></div>
+  <div><b>Extra phone ${esc(SITE.extraPhone)} / month</b><span>For a big site that needs more than one phone.</span></div>
+  <div><b>No limit on checkpoints</b><span>Use as many patrol points as your site needs.</span></div></div>`;
 
 const ways = $("#ways");
 if (ways) {
@@ -95,10 +68,9 @@ if (mb) mb.addEventListener("click", () => { const o = nav.classList.toggle("ope
 $$(".links a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); mb && mb.setAttribute("aria-expanded", "false"); }));
 
 // prefill form from buttons
-const want = $("#f-want"), plan = $("#f-plan");
+const want = $("#f-want");
 $$("[data-trial]").forEach(a => a.addEventListener("click", () => want && (want.value = "Free trial")));
 $$("[data-demo]").forEach(a => a.addEventListener("click", () => want && (want.value = "Demo")));
-$$("[data-plan]").forEach(a => a.addEventListener("click", () => { if (want) want.value = "Free trial"; if (plan) plan.value = a.dataset.plan; }));
 
 // lead form -> WhatsApp message
 const form = $("#leadForm");
@@ -108,7 +80,7 @@ if (form) form.addEventListener("submit", e => {
   const msg = $("#formMsg");
   const miss = ["name", "company", "phone"].filter(k => !v(k));
   if (miss.length) { msg.style.color = "var(--sos)"; msg.textContent = "Please fill in your name, company and phone."; $("#f-" + miss[0]).focus(); return; }
-  const text = `Hello SK Secure Tech, I want: ${v("want")}\nName: ${v("name")}\nCompany: ${v("company")}\nPhone: ${v("phone")}\nGuards: ${v("guards") || "-"}\nPackage: ${v("plan")}\n${v("msg")}`;
+  const text = `Hello SK Secure Tech, I want: ${v("want")}\nName: ${v("name")}\nCompany: ${v("company")}\nPhone: ${v("phone")}\nGuards: ${v("guards") || "-"}\nSites: ${v("sites") || "-"}\n${v("msg")}`;
   msg.style.color = "";
   if (SITE.whatsapp) {
     location.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
