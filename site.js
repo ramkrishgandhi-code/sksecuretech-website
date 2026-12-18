@@ -44,7 +44,8 @@ if (plan1) plan1.innerHTML = `<div class="plan best one"><h3>PatrolTrail</h3><p 
   <div class="extras"><div><b>First month free</b><span>Try it at your site before you pay.</span></div>
   <div><b>Pay 12 months, get 1 month free</b><span>13 months for the price of 12.</span></div>
   <div><b>Extra phone ${esc(SITE.extraPhone)} / month</b><span>For a big site that needs more than one phone.</span></div>
-  <div><b>No limit on checkpoints</b><span>Use as many patrol points as your site needs.</span></div></div>`;
+  <div><b>No limit on checkpoints</b><span>Use as many patrol points as your site needs.</span></div>
+  <div><b>Phones and NFC tags</b><span>We can supply them. One-time payment, ask us for a quotation.</span></div></div>`;
 
 const ways = $("#ways");
 if (ways) {
