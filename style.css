@@ -35,6 +35,9 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Archivo",sans-serif;font-weight:800;font-size:18px;white-space:nowrap}
 .brand img{width:34px;height:34px}
 .brand small{display:block;font:500 12px "Public Sans",sans-serif;color:#9fb6c4}
+.brand small.by{display:flex;align-items:center;gap:5px}
+.brand small.by img{width:auto;height:19px}
+.co-logo{display:block;height:28px;width:auto;margin-top:14px}
 .links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .links a{text-decoration:none;padding:10px 12px;border-radius:8px;color:#d6e3ea;font-weight:500}
 .links a:hover{background:rgba(255,255,255,.08);color:#fff}
