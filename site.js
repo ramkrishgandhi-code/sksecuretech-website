@@ -9,6 +9,7 @@ const SITE = {
   phone: "",                          // shown as text, e.g. "+60 12-345 6789"
   email: "info@sksecuretech.my",
   loginUrl: "https://app.sksecuretech.my",
+  enquiryUrl: "https://bms.sksecuretech.my/api/public/enquiry?tenant_slug=sk-secure-tech", // OpsTrail
   price: "RM89", extraPhone: "RM20", // Ram 2026-12-18: one plan, per property per month
   priceUnit: "per property / month"
 };
@@ -72,23 +73,58 @@ const want = $("#f-want");
 $$("[data-trial]").forEach(a => a.addEventListener("click", () => want && (want.value = "Free trial")));
 $$("[data-demo]").forEach(a => a.addEventListener("click", () => want && (want.value = "Demo")));
 
-// lead form -> WhatsApp message
+// lead form -> OpsTrail enquiry, or WhatsApp message
 const form = $("#leadForm");
-if (form) form.addEventListener("submit", e => {
-  e.preventDefault();
+if (form) {
   const v = id => $("#f-" + id).value.trim();
-  const msg = $("#formMsg");
-  const miss = ["name", "company", "phone"].filter(k => !v(k));
-  if (miss.length) { msg.style.color = "var(--sos)"; msg.textContent = "Please fill in your name, company and phone."; $("#f-" + miss[0]).focus(); return; }
-  const text = `Hello SK Secure Tech, I want: ${v("want")}\nName: ${v("name")}\nCompany: ${v("company")}\nPhone: ${v("phone")}\nGuards: ${v("guards") || "-"}\nSites: ${v("sites") || "-"}\n${v("msg")}`;
-  msg.style.color = "";
-  if (SITE.whatsapp) {
+  const msg = $("#formMsg"), sendBtn = $("#sendBtn");
+  const say = (text, bad) => { msg.style.color = bad ? "var(--sos)" : ""; msg.textContent = text; };
+  const newId = () => crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join("");
+  const missing = () => {
+    const miss = ["name", "company", "phone"].filter(k => !v(k));
+    if (miss.length) { say("Please fill in your name, company and phone.", true); $("#f-" + miss[0]).focus(); }
+    return miss.length > 0;
+  };
+  let requestId = newId(), busy = false;
+
+  $("#waBtn").addEventListener("click", () => {
+    if (missing()) return;
+    const text = `Hello SK Secure Tech, I want: ${v("want")}\nName: ${v("name")}\nCompany: ${v("company")}\nPhone: ${v("phone")}\nGuards: ${v("guards") || "-"}\nSites: ${v("sites") || "-"}\n${v("msg")}`;
     location.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
-    msg.textContent = "Opening WhatsApp…";
-  } else {
-    msg.textContent = "Thank you. Our WhatsApp number will be added here soon.";
-  }
-});
+    say("Opening WhatsApp…");
+  });
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (busy || missing()) return;
+    const phone = v("phone").replace(/[^\d+]/g, ""), email = v("email");
+    if (!/^\+?\d{8,15}$/.test(phone)) { say("Please check your phone number.", true); $("#f-phone").focus(); return; }
+    if (email && !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(email)) { say("Please check your email address.", true); $("#f-email").focus(); return; }
+    if (!$("#f-consent").checked) { say("Please tick the box to agree before sending.", true); $("#f-consent").focus(); return; }
+    const data = {
+      name: v("name"), company: v("company"), phone, email, guards: v("guards"), sites: v("sites"), message: v("msg"),
+      enquiry_type: $("#f-want").selectedOptions[0].dataset.type, language: "en", consent: true,
+      consent_text: $("#consentText").textContent.trim(), page: location.origin + location.pathname,
+      website: $("#f-website").value, elapsed_ms: Math.round(performance.now()), request_id: requestId
+    };
+    const q = new URLSearchParams(location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach(k => { if (q.get(k)) data[k] = q.get(k); });
+    busy = true; sendBtn.disabled = true; say("Sending…");
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+    try {
+      const r = await fetch(SITE.enquiryUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), signal: stop.signal });
+      const out = await r.json().catch(() => ({}));
+      if (r.status === 201 && out.ok) {
+        form.reset(); requestId = newId();
+        say("Thank you. We have received your enquiry and will contact you soon.");
+      } else if (r.status === 400) {
+        requestId = newId();
+        say(`${out.message || "Please check the details."} You can also press Send on WhatsApp.`, true);
+      } else say("Sorry, we could not send it now. Please press Send on WhatsApp.", true);
+    } catch { say("Sorry, we could not send it now. Please press Send on WhatsApp.", true); }
+    finally { clearTimeout(timer); busy = false; sendBtn.disabled = false; }
+  });
+}
 }
 {
 const f = document.getElementById("delForm");

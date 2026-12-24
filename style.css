@@ -214,6 +214,13 @@ label b{color:var(--sos)}
 input,select,textarea{font:16px "Public Sans",sans-serif;padding:10px 12px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 textarea{min-height:90px;resize:vertical}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.45}
+.check input{width:20px;height:20px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--teal-d)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sendrow{display:flex;flex-wrap:wrap;gap:12px}
+.sendrow .btn{flex:1 1 180px}
+.btn.wa{background:transparent;border-color:var(--teal-d);color:var(--teal-d)}
+.btn:disabled{opacity:.6;cursor:wait}
 .formmsg{font-size:14px;color:var(--teal-d);font-weight:600;min-height:1.4em}
 
 /* legal pages */
