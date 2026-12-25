@@ -217,6 +217,8 @@ textarea{min-height:90px;resize:vertical}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.45}
 .check input{width:20px;height:20px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--teal-d)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.formrest{display:grid;gap:14px}
+.formrest[hidden],.btn[hidden]{display:none}
 .sendrow{display:flex;flex-wrap:wrap;gap:12px}
 .sendrow .btn{flex:1 1 180px}
 .btn.wa{background:transparent;border-color:var(--teal-d);color:var(--teal-d)}

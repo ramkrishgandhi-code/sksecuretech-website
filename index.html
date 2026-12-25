@@ -21,7 +21,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SK Secure Tech","url":"https://sksecuretech.my/","logo":"https://sksecuretech.my/img/sk-secure-tech-icon-512.png","brand":{"@type":"Brand","name":"PatrolTrail","logo":"https://sksecuretech.my/img/patroltrail-icon.svg"}}</script>
 </head>
 <body>
@@ -157,6 +157,13 @@
       <div class="ways" id="ways"></div>
     </div>
     <form id="leadForm" novalidate>
+      <label>I want
+        <select id="f-want" name="want">
+          <option data-type="trial">Free trial</option><option data-type="demo">Demo</option><option data-type="price">Price quotation</option><option data-type="other">Other question</option>
+        </select>
+      </label>
+      <p id="quoteNote" hidden>See your price and get the quotation on the next page.</p>
+      <div class="formrest" id="formRest">
       <div class="row2">
         <label>Your name <b>*</b><input id="f-name" name="name" required autocomplete="name"></label>
         <label>Company <b>*</b><input id="f-company" name="company" required autocomplete="organization"></label>
@@ -169,15 +176,11 @@
         <label>Number of guards<input id="f-guards" name="guards" type="number" min="1" inputmode="numeric"></label>
         <label>Number of sites<input id="f-sites" name="sites" type="number" min="1" inputmode="numeric"></label>
       </div>
-      <label>I want
-        <select id="f-want" name="want">
-          <option data-type="trial">Free trial</option><option data-type="demo">Demo</option><option data-type="price">Price quotation</option><option data-type="other">Other question</option>
-        </select>
-      </label>
       <label>Message<textarea id="f-msg" name="msg" maxlength="2000"></textarea></label>
       <div class="hp" aria-hidden="true"><label>Website<input id="f-website" name="website" tabindex="-1" autocomplete="off"></label></div>
       <label class="check"><input id="f-consent" name="consent" type="checkbox"><span id="consentText">I agree that SK Secure Tech may use these details to reply to me and send a few follow-up messages about my enquiry by email, WhatsApp or phone, as explained in the <a href="https://bms.sksecuretech.my/legal/enquiry-privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span></label>
-      <div class="sendrow"><button class="btn primary" type="submit" id="sendBtn">Send enquiry</button><button class="btn wa" type="button" id="waBtn">Send on WhatsApp</button></div>
+      </div>
+      <div class="sendrow"><button class="btn primary" type="submit" id="sendBtn">Send</button><button class="btn wa" type="button" id="waBtn" hidden>Send on WhatsApp</button></div>
       <p class="formmsg" id="formMsg" aria-live="polite"></p>
     </form>
   </div>
@@ -192,6 +195,6 @@
   </div>
   <div class="copy"><span>© <span data-year>2026</span> <span data-company data-reg>SK Secure Tech</span>. All rights reserved.</span><span>sksecuretech.my</span></div>
 </footer>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 </body>
 </html>

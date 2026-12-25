@@ -9,6 +9,7 @@ const SITE = {
   phone: "",                          // shown as text, e.g. "+60 12-345 6789"
   email: "info@sksecuretech.my",
   loginUrl: "https://app.sksecuretech.my",
+  quoteUrl: "https://bms.sksecuretech.my/quote.html", // OpsTrail quotation page
   enquiryUrl: "https://bms.sksecuretech.my/api/public/enquiry?tenant_slug=sk-secure-tech", // OpsTrail
   price: "RM89", extraDevice: "RM20", // Ram 2026-12-18: one plan, per property per month
   priceUnit: "per property / month"
@@ -70,14 +71,23 @@ $$(".links a").forEach(a => a.addEventListener("click", () => { nav.classList.re
 
 // prefill form from buttons
 const want = $("#f-want");
-$$("[data-trial]").forEach(a => a.addEventListener("click", () => want && (want.value = "Free trial")));
-$$("[data-demo]").forEach(a => a.addEventListener("click", () => want && (want.value = "Demo")));
+const pick = v => { if (want) { want.value = v; want.dispatchEvent(new Event("change")); } };
+$$("[data-trial]").forEach(a => a.addEventListener("click", () => pick("Free trial")));
+$$("[data-demo]").forEach(a => a.addEventListener("click", () => pick("Demo")));
 
-// lead form -> OpsTrail enquiry, or WhatsApp message
+// lead form -> OpsTrail enquiry; price quotation -> quotation page; WhatsApp button only when sending fails
 const form = $("#leadForm");
 if (form) {
   const v = id => $("#f-" + id).value.trim();
-  const msg = $("#formMsg"), sendBtn = $("#sendBtn");
+  const msg = $("#formMsg"), sendBtn = $("#sendBtn"), waBtn = $("#waBtn");
+  const isPrice = () => want.selectedOptions[0].dataset.type === "price";
+  const sync = () => {
+    const p = isPrice();
+    $("#formRest").hidden = p; $("#quoteNote").hidden = !p; waBtn.hidden = true;
+    sendBtn.textContent = p ? "Get my quotation" : "Send"; msg.textContent = "";
+  };
+  want.addEventListener("change", sync); addEventListener("pageshow", sync); sync();
+  const failed = text => { say(text, true); waBtn.hidden = false; };
   const say = (text, bad) => { msg.style.color = bad ? "var(--sos)" : ""; msg.textContent = text; };
   const newId = () => crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join("");
   const missing = () => {
@@ -87,7 +97,7 @@ if (form) {
   };
   let requestId = newId(), busy = false;
 
-  $("#waBtn").addEventListener("click", () => {
+  waBtn.addEventListener("click", () => {
     if (missing()) return;
     const text = `Hello SK Secure Tech, I want: ${v("want")}\nName: ${v("name")}\nCompany: ${v("company")}\nPhone: ${v("phone")}\nGuards: ${v("guards") || "-"}\nSites: ${v("sites") || "-"}\n${v("msg")}`;
     location.href = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -96,6 +106,11 @@ if (form) {
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (isPrice()) {
+      const from = new URLSearchParams(location.search), to = new URL(SITE.quoteUrl);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach(k => { if (from.get(k)) to.searchParams.set(k, from.get(k)); });
+      location.href = to; return;
+    }
     if (busy || missing()) return;
     const phone = v("phone").replace(/[^\d+]/g, ""), email = v("email");
     if (!/^\+?\d{8,15}$/.test(phone)) { say("Please check your phone number.", true); $("#f-phone").focus(); return; }
@@ -109,19 +124,19 @@ if (form) {
     };
     const q = new URLSearchParams(location.search);
     ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"].forEach(k => { if (q.get(k)) data[k] = q.get(k); });
-    busy = true; sendBtn.disabled = true; say("Sending…");
+    busy = true; sendBtn.disabled = true; waBtn.hidden = true; say("Sending…");
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
     try {
       const r = await fetch(SITE.enquiryUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), signal: stop.signal });
       const out = await r.json().catch(() => ({}));
       if (r.status === 201 && out.ok) {
-        form.reset(); requestId = newId();
+        form.reset(); sync(); requestId = newId();
         say("Thank you. We have received your enquiry and will contact you soon.");
       } else if (r.status === 400) {
         requestId = newId();
-        say(`${out.message || "Please check the details."} You can also press Send on WhatsApp.`, true);
-      } else say("Sorry, we could not send it now. Please press Send on WhatsApp.", true);
-    } catch { say("Sorry, we could not send it now. Please press Send on WhatsApp.", true); }
+        failed(`${out.message || "Please check the details."} You can also press Send on WhatsApp.`);
+      } else failed("Sorry, we could not send it now. Please press Send on WhatsApp.");
+    } catch { failed("Sorry, we could not send it now. Please press Send on WhatsApp."); }
     finally { clearTimeout(timer); busy = false; sendBtn.disabled = false; }
   });
 }
